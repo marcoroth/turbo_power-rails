@@ -27,8 +27,11 @@ jobs:
       - name: Build JavaScript
         run: yarn build
 
-      - name: Verify that the JavaScript was built
-        run: test -f app/assets/javascripts/turbo_power.esm.js
+      - name: Install Playwright Browsers
+        run: yarn playwright install --with-deps chromium firefox
+
+      - name: Run JavaScript Tests
+        run: yarn test
 
   build:
     runs-on: ubuntu-latest
