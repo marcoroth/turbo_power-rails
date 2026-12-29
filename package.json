@@ -1,0 +1,15 @@
+{
+  "version": "0.0.0",
+  "description": "Builds the turbo_power package that ships inside the gem",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "yarn clean && rolldown -c",
+    "clean": "rimraf app/assets/javascripts"
+  },
+  "devDependencies": {
+    "rimraf": "^6.1.0",
+    "rolldown": "1.5.0",
+    "turbo_power": "0.9.0"
+  }
+}

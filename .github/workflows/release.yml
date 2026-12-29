@@ -1,0 +1,68 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+env:
+  RAILS_ENV: test
+
+jobs:
+  # The tests run in their own job, since the migrations change `schema.rb`
+  # and `rake release` refuses to run with uncommitted changes.
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '4.0'
+          bundler-cache: true
+
+      - name: Setup database
+        run: bundle exec rake db:create db:migrate
+        working-directory: test/dummy
+
+      - name: Run tests
+        run: bundle exec rake test
+
+  publish:
+    name: Publish to RubyGems
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    permissions:
+      contents: read
+      id-token: write # Required for RubyGems trusted publishing
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '4.0'
+          bundler-cache: true
+
+      - name: Check that the tag matches the gem version
+        run: |
+          version="v$(ruby -r ./lib/turbo_power/version -e 'print TurboPower::VERSION')"
+
+          if [ "$version" != "$TAG" ]; then
+            echo "::error::Tag $TAG does not match TurboPower::VERSION $version"
+            exit 1
+          fi
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+
+      # Runs `rake release`, which skips tagging because the release already created the tag
+      - uses: rubygems/release-gem@v1
