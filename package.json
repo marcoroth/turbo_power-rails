@@ -1,5 +1,4 @@
 {
-  "name": "@turbo_power/rails",
   "version": "0.0.0",
   "description": "Builds the turbo_power package that ships inside the gem",
   "private": true,
