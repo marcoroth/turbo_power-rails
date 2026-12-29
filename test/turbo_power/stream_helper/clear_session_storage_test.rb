@@ -6,13 +6,13 @@ module TurboPower
   module StreamHelper
     class ClearSessionStorageTest < StreamHelperTestCase
       test "clear_session_storage" do
-        stream = %(<turbo-stream type="session" action="clear_storage"><template></template></turbo-stream>)
+        stream = %(<turbo-stream type="session" action="clear_storage"></turbo-stream>)
 
         assert_dom_equal stream, turbo_stream.clear_session_storage
       end
 
       test "clear_session_storage with additional arguments" do
-        stream = %(<turbo-stream type="session" something="else" action="clear_storage"><template></template></turbo-stream>)
+        stream = %(<turbo-stream type="session" something="else" action="clear_storage"></turbo-stream>)
 
         assert_dom_equal stream, turbo_stream.clear_session_storage(something: "else")
       end

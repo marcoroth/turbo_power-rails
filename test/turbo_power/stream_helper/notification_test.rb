@@ -6,13 +6,13 @@ module TurboPower
   module StreamHelper
     class NotificationTest < StreamHelperTestCase
       test "notification with just title" do
-        stream = %(<turbo-stream action="notification" title="A title"><template></template></turbo-stream>)
+        stream = %(<turbo-stream action="notification" title="A title"></turbo-stream>)
 
         assert_dom_equal stream, turbo_stream.notification("A title")
       end
 
       test "notification with title and option" do
-        stream = %(<turbo-stream action="notification" title="A title" body="A body"><template></template></turbo-stream>)
+        stream = %(<turbo-stream action="notification" title="A title" body="A body"></turbo-stream>)
 
         assert_dom_equal stream, turbo_stream.notification("A title", body: "A body")
       end
@@ -35,7 +35,7 @@ module TurboPower
           actions="[{&quot;action&quot;:&quot;respond&quot;,&quot;title&quot;:&quot;Please respond&quot;,&quot;icon&quot;:&quot;https://example.com/icon.png&quot;}]"
           silent="true"
           action="notification"
-        ><template></template></turbo-stream>
+        ></turbo-stream>
       ).squish
 
         options = {
@@ -58,7 +58,7 @@ module TurboPower
       end
 
       test "notification with title kwarg" do
-        stream = %(<turbo-stream action="notification" title="A title"><template></template></turbo-stream>)
+        stream = %(<turbo-stream action="notification" title="A title"></turbo-stream>)
 
         assert_dom_equal stream, turbo_stream.notification(title: "A title")
       end

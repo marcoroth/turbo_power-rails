@@ -10,11 +10,11 @@ module TurboPower
     ## => https://github.com/hotwired/turbo-rails/pull/374
 
     def custom_action(name, target: nil, content: nil, attributes: {})
-      turbo_stream_action_tag name, target: target, template: content, **transform_attributes(attributes)
+      custom_action_tag name, target: target, template: content, **transform_attributes(attributes)
     end
 
     def custom_action_all(name, targets: nil, content: nil, attributes: {})
-      turbo_stream_action_tag name, targets: targets, template: content, **transform_attributes(attributes)
+      custom_action_tag name, targets: targets, template: content, **transform_attributes(attributes)
     end
 
     # DOM Actions
@@ -297,6 +297,20 @@ module TurboPower
 
     def turbo_frame_set_src(target = nil, src = nil, **attributes)
       custom_action :turbo_frame_set_src, target: target, attributes: attributes.reverse_merge(src: src)
+    end
+
+    private
+
+    def custom_action_tag(action, target: nil, targets: nil, template: nil, **attributes)
+      template = template.nil? ? "" : tag.template(template.to_s.html_safe)
+
+      if (target = convert_to_turbo_stream_dom_id(target))
+        tag.turbo_stream(template, **attributes, action: action, target: target)
+      elsif (targets = convert_to_turbo_stream_dom_id(targets, include_selector: true))
+        tag.turbo_stream(template, **attributes, action: action, targets: targets)
+      else
+        tag.turbo_stream(template, **attributes, action: action)
+      end
     end
   end
 end
