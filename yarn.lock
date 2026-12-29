@@ -547,10 +547,10 @@ totalist@^3.0.0:
   resolved "https://registry.yarnpkg.com/totalist/-/totalist-3.0.1.tgz#ba3a3d600c915b1a97872348f79c127475f6acf8"
   integrity sha512-sf4i37nQ2LBx4m3wB74y+ubopq6W/dIzXg0FDGjsYnZHVa1Da8FH853wlL2gtUhg+xJXjfk3kUZS3BRoQeoQBQ==
 
-turbo_power@0.9.0:
-  version "0.9.0"
-  resolved "https://registry.yarnpkg.com/turbo_power/-/turbo_power-0.9.0.tgz#979d7810ce5d040e8aa780638af5793798cc3472"
-  integrity sha512-PXUTJ0Cl+bkMj6v3qehcnDviWHJ5b8b4fLCDRy3sPgZJJiRuLCBUNjgOgb7MfD5qROCVHTuHxGiHkIEsaZd9UQ==
+turbo_power@0.9.1:
+  version "0.9.1"
+  resolved "https://registry.yarnpkg.com/turbo_power/-/turbo_power-0.9.1.tgz#598bdd2f803cbbb19f8b3ee0d837033bfd02432f"
+  integrity sha512-PsFHEP/JyU/E9AEb/tNGrm4yxwqVpTeXJsvvF+ansJhj/HahKlCZe629GpFvwDR+Dn1GJU5o3pdXL2Lo6esEEQ==
 
 vite@^8.4.2:
   version "8.4.6"
