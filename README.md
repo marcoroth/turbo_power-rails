@@ -25,7 +25,7 @@ TurboPower Rails is a power-pack for Turbo Streams. This gem provides server-sid
 
 ## Important Note
 
-This is very much a work in progress right now. This requires the NPM packages `turbo_power >= 0.9.0` and `@hotwired/turbo >= 8.0.0` or `@hotwired/turbo-rails >= 8.0.0`, and the gem `turbo-rails >= 1.3.0`.
+This is very much a work in progress right now. This requires Turbo 8, which comes with the gem `turbo-rails >= 2.0.0` or the NPM package `@hotwired/turbo-rails >= 8.0.0`.
 
 **Also:** I can't guarantee that the current API stays that way, there might be even more ways to improve it.
 
@@ -191,9 +191,6 @@ Constant: `StorageActions`
 * `turbo_stream.set_local_storage_item(key, value, **attributes)`
 * `turbo_stream.set_session_storage_item(key, value, **attributes)`
 
-> [!NOTE]
-> The `*_local_storage*` and `*_session_storage*` helpers use the `clear_storage`, `remove_storage_item` and `set_storage_item` actions. Those three are the ones to [register](#registering-only-specific-actions) if you don't register the whole group.
-
 
 ### Browser Actions
 
@@ -277,9 +274,9 @@ Constant: `TurboFrameActions`
 
 ## Development
 
-The JavaScript in the gem is built from the [`turbo_power`](https://github.com/marcoroth/turbo_power) NPM package and isn't checked in. `rake build` builds it into `app/assets/javascripts`, or run `yarn install` and `yarn build` yourself. To update it, change the version in `package.json`.
-
 After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake test` to run the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
+
+The JavaScript in the gem is built from the [`turbo_power`](https://github.com/marcoroth/turbo_power) NPM package and isn't checked in. `rake build` builds it into `app/assets/javascripts`, or run `yarn install` and `yarn build` yourself. To update it, change the version in `package.json`.
 
 To install this gem onto your local machine, run `bundle exec rake install`.
 
