@@ -10,3 +10,5 @@ Gemfile.lock
 /tmp/
 /test/dummy/db/combustion_test.sqlite
 /test/dummy/tmp/
+/app/assets/javascripts/
+/node_modules/

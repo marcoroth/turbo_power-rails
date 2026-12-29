@@ -1,28 +1,16 @@
 {
+  "name": "@turbo_power/rails",
+  "version": "0.0.0",
+  "description": "Builds the turbo_power package that ships inside the gem",
   "private": true,
-  "name": "turbo_power-rails",
-  "version": "0.1.6",
-  "description": "Power-pack for Turbo Streams",
-  "license": "MIT",
-  "author": "Marco Roth <marco.roth@hey.com>",
-  "repository": "https://github.com/marcoroth/turbo_power-rails",
-  "homepage": "https://github.com/marcoroth/turbo_power-rails",
-  "module": "app/javascript/turbo_power/index.js",
-  "main": "app/assets/javascripts/turbo_power.js",
-  "files": [
-    "app/javascript/turbo_power"
-  ],
+  "type": "module",
   "scripts": {
-    "build": "rollup -c",
-    "prerelease": "yarn build"
-  },
-  "dependencies": {
-    "@hotwired/turbo": "^7.2.2",
-    "turbo_power": "^0.1.6"
+    "build": "yarn clean && rolldown -c",
+    "clean": "rimraf app/assets/javascripts"
   },
   "devDependencies": {
-    "@rollup/plugin-node-resolve": "^11.0.1",
-    "rollup": "^2.35.1",
-    "rollup-plugin-terser": "^7.0.2"
+    "rimraf": "^6.1.0",
+    "rolldown": "1.5.0",
+    "turbo_power": "0.9.0"
   }
 }

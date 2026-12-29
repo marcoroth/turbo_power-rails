@@ -38,49 +38,38 @@ Install the gem and add to the application's Gemfile by executing:
 bundle add turbo_power
 ```
 
-Install the JavaScript package:
+### With import maps
+
+The gem ships the JavaScript and pins `turbo_power` for you, so there is nothing to add to `config/importmap.rb`. Initialize TurboPower in `app/javascript/application.js`:
+
+```diff
+  // app/javascript/application.js
+- import "@hotwired/turbo-rails"
++ import { Turbo } from "@hotwired/turbo-rails"
++ import TurboPower from "turbo_power"
++
++ TurboPower.initialize(Turbo.StreamActions)
+```
+
+A pin for `turbo_power` in your own `config/importmap.rb` takes precedence. If you pinned it by hand before, remove that pin and the file in `vendor/javascript`, so that the JavaScript always matches the version of the gem.
+
+### With a JavaScript bundler
+
+Install the NPM package, version 0.9.0 or newer:
 
 ```shell
 yarn add turbo_power
 ```
 
-Initialize TurboPower in `application.js`:
+And initialize TurboPower in your `application.js`:
 
-```diff
+```js
 // application.js
-import { Turbo } from "@hotwired/turbo-rails";
-import TurboPower from "turbo_power";
+import { Turbo } from "@hotwired/turbo-rails"
+import TurboPower from "turbo_power"
 
-TurboPower.initialize(Turbo.StreamActions);
+TurboPower.initialize(Turbo.StreamActions)
 ```
-
-### Installation on a stock Rails 7 install with importmaps
-
-1. `./bin/importmap pin turbo_power`
-
-2. You'll then have to make sure the following files are modified as such:
-
-**config/importmaps.rb**
-```diff
-pin "application", preload: true
-- pin "@hotwired/turbo-rails", to: "turbo.min.js", preload: true
-+ pin "@hotwired/turbo", to: "turbo.min.js", preload: true
-pin "@hotwired/stimulus", to: "stimulus.min.js", preload: true
-pin "@hotwired/stimulus-loading", to: "stimulus-loading.js", preload: true
-- pin "@hotwired/turbo", to: "https://ga.jspm.io/npm:@hotwired/turbo@7.2.0/dist/turbo.es2017-esm.js"
-pin "turbo_power", to: "https://ga.jspm.io/npm:turbo_power@0.1.6/dist/index.js"
-```
-
-**app/javascript/application.js**
-```diff
-- import '@hotwired/turbo-rails'
-+ import { Turbo } from '@hotwired/turbo'
-import 'controllers'
-+ import TurboPower from 'turbo_power'
-+ TurboPower.initialize(Turbo.StreamActions)
-```
-
-**Note:** These modifications will continue to work when upgrading Turbo via the [turbo-rails](https://github.com/hotwired/turbo-rails) gem. You can [read more](https://github.com/marcoroth/turbo_power-rails/issues/2) for the reasoning behind these adjustments.
 
 
 ## Custom Actions
@@ -192,6 +181,8 @@ import 'controllers'
 
 
 ## Development
+
+The JavaScript in the gem is built from the [`turbo_power`](https://github.com/marcoroth/turbo_power) NPM package and isn't checked in. `rake build` builds it into `app/assets/javascripts`, or run `yarn install` and `yarn build` yourself. To update it, change the version in `package.json`.
 
 After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake test` to run the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
 
