@@ -9,7 +9,7 @@
   },
   "devDependencies": {
     "rimraf": "^6.1.0",
-    "rolldown": "1.5.0",
+    "rolldown": "1.6.0",
     "turbo_power": "0.9.0"
   }
 }
