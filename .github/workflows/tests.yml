@@ -8,6 +8,28 @@ env:
   RAILS_ENV: test
 
 jobs:
+  assets:
+    runs-on: ubuntu-latest
+    name: Assets
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          cache: yarn
+
+      - name: Yarn install
+        run: yarn install --frozen-lockfile
+
+      - name: Build JavaScript
+        run: yarn build
+
+      - name: Verify that the JavaScript was built
+        run: test -f app/assets/javascripts/turbo_power.esm.js
+
   build:
     runs-on: ubuntu-latest
     name: Ruby ${{ matrix.ruby }}

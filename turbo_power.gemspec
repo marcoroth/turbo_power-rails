@@ -22,6 +22,7 @@ Gem::Specification.new do |spec|
   spec.files = Dir[
     "lib/**/*.{rb,rake}",
     "app/**/*.rb",
+    "app/assets/javascripts/**/*.{js,js.map}",
     "config/**/*.rb",
     "bin/*",
     "[A-Z]*"
