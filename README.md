@@ -122,6 +122,27 @@ TurboPower.initialize(Turbo.StreamActions, {
 ```
 
 
+## Rendering content
+
+`inner_html`, `insert_adjacent_html`, `outer_html` and `morph` take the content as a string, a block or a partial:
+
+```erb
+<%= turbo_stream.inner_html "#post_1", "<p>Content</p>" %>
+
+<%= turbo_stream.inner_html "#post_1" do %>
+  <p>Content</p>
+<% end %>
+
+<%= turbo_stream.inner_html "#post_1", partial: "posts/post", locals: { post: @post } %>
+```
+
+Partials also work with broadcasts:
+
+```ruby
+@post.broadcast_inner_html(targets: "#post_1", partial: "posts/post", locals: { post: @post })
+```
+
+
 ## Custom Actions
 
 ### DOM Actions
