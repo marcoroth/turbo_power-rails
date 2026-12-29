@@ -4,17 +4,23 @@ module TurboPower
   module StreamHelper
     include ::TurboPower::AttributeTransformations
 
+    RENDERING_OPTIONS = %i[partial layout locals collection as].freeze
+
     # Custom Action Helpers
 
     ## Also see:
     ## => https://github.com/hotwired/turbo-rails/pull/374
 
-    def custom_action(name, target: nil, content: nil, attributes: {})
-      custom_action_tag name, target: target, template: content, **transform_attributes(attributes)
+    def custom_action(name, target: nil, content: nil, attributes: {}, **rendering, &block)
+      template = render_template(nil, content, **rendering, &block)
+
+      custom_action_tag name, target: target, template: template, **transform_attributes(attributes)
     end
 
-    def custom_action_all(name, targets: nil, content: nil, attributes: {})
-      custom_action_tag name, targets: targets, template: content, **transform_attributes(attributes)
+    def custom_action_all(name, targets: nil, content: nil, attributes: {}, **rendering, &block)
+      template = render_template(nil, content, **rendering, &block)
+
+      custom_action_tag name, targets: targets, template: template, **transform_attributes(attributes)
     end
 
     # DOM Actions
@@ -26,13 +32,13 @@ module TurboPower
     def inner_html(targets = nil, html = nil, **attributes, &block)
       html = attributes[:html] || html
 
-      custom_action_all :inner_html, targets: targets, content: html, attributes: attributes.except(:html), &block
+      custom_action_all :inner_html, targets: targets, content: html, attributes: attributes.except(:html, *RENDERING_OPTIONS), **attributes.slice(*RENDERING_OPTIONS), &block
     end
 
     def insert_adjacent_html(targets = nil, html = nil, position: "beforeend", **attributes, &block)
       html = attributes[:html] || html
 
-      custom_action_all :insert_adjacent_html, targets: targets, content: html, attributes: attributes.merge(position: position).except(:html), &block
+      custom_action_all :insert_adjacent_html, targets: targets, content: html, attributes: attributes.merge(position: position).except(:html, *RENDERING_OPTIONS), **attributes.slice(*RENDERING_OPTIONS), &block
     end
 
     def insert_adjacent_text(targets = nil, text = nil, position: "beforebegin", **attributes)
@@ -42,13 +48,13 @@ module TurboPower
     def morph(targets = nil, html = nil, **attributes, &block)
       html = attributes[:html] || html
 
-      custom_action_all :morph, targets: targets, content: html, attributes: attributes.except(:html), &block
+      custom_action_all :morph, targets: targets, content: html, attributes: attributes.except(:html, *RENDERING_OPTIONS), **attributes.slice(*RENDERING_OPTIONS), &block
     end
 
     def outer_html(targets = nil, html = nil, **attributes, &block)
       html = attributes[:html] || html
 
-      custom_action_all :outer_html, targets: targets, content: html, attributes: attributes.except(:html), &block
+      custom_action_all :outer_html, targets: targets, content: html, attributes: attributes.except(:html, *RENDERING_OPTIONS), **attributes.slice(*RENDERING_OPTIONS), &block
     end
 
     def text_content(targets = nil, text = nil, **attributes)
