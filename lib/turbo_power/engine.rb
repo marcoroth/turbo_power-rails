@@ -17,7 +17,6 @@ module TurboPower
       app.config.assets.precompile += PRECOMPILE_ASSETS if app.config.respond_to?(:assets)
     end
 
-    # The gem's pins are drawn before the app's `config/importmap.rb`, so a pin in the app wins.
     initializer "turbo_power.importmap", before: "importmap" do |app|
       next unless app.config.respond_to?(:importmap)
 

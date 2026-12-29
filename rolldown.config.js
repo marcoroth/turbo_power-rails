@@ -1,6 +1,3 @@
-// The app already loads Turbo through `@hotwired/turbo-rails`, and the import map of a
-// stock Rails app has no pin for `@hotwired/turbo`. Leaving the import out keeps the app
-// from failing to resolve it, or from loading Turbo a second time.
 const withoutTurbo = {
   name: "without-turbo",
   resolveId(source) {
