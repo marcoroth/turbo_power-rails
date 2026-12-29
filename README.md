@@ -25,7 +25,7 @@ TurboPower Rails is a power-pack for Turbo Streams. This gem provides server-sid
 
 ## Important Note
 
-This is very much a work in progress right now. This requires the NPM package `@hotwired/turbo >= 7.2.0` or `@hotwired/turbo-rails >= 7.2.0` and the gem `turbo-rails >= 1.3.0`.
+This is very much a work in progress right now. This requires the NPM packages `turbo_power >= 0.9.0` and `@hotwired/turbo >= 8.0.0` or `@hotwired/turbo-rails >= 8.0.0`, and the gem `turbo-rails >= 1.3.0`.
 
 **Also:** I can't guarantee that the current API stays that way, there might be even more ways to improve it.
 
@@ -120,6 +120,7 @@ import 'controllers'
 ### Form Actions
 
 * `turbo_stream.reset_form(targets, **attributes)`
+* `turbo_stream.input_select(targets, **attributes)`
 
 
 ### Storage Actions
@@ -138,12 +139,15 @@ import 'controllers'
 ### Browser Actions
 
 * `turbo_stream.reload(**attributes)`
+* `turbo_stream.redirect_to(url, turbo_action = "advance", turbo_frame = nil, **attributes)`
 * `turbo_stream.scroll_into_view(**attributes)`
   * `turbo_stream.scroll_into_view(targets)`
   * `turbo_stream.scroll_into_view(targets, align_to_top)`
   * `turbo_stream.scroll_into_view(targets, behavior:,  block:, inline:)`
 * `turbo_stream.set_focus(targets, **attributes)`
 * `turbo_stream.set_title(title, **attributes)`
+* `turbo_stream.set_beforeunload(**attributes)`
+* `turbo_stream.clear_beforeunload(**attributes)`
 
 
 ### Document Actions
@@ -160,6 +164,9 @@ import 'controllers'
 * `turbo_stream.push_state(url, title = "", state = {}, **attributes)`
 * `turbo_stream.replace_state(url, title = "", state = {}, **attributes)`
 
+> [!NOTE]
+> `push_state` and `replace_state` use the browser's history directly, so Turbo Drive can't restore the page when navigating back to these entries. Use [`turbo_history_push` and `turbo_history_replace`](#turbo-actions) if your app uses Turbo Drive.
+
 
 ### Debug Actions
 
@@ -174,7 +181,9 @@ import 'controllers'
 
 ### Turbo Actions
 
-* `turbo_stream.redirect_to(url, turbo_action = nil, turbo_frame = nil, **attributes)`
+* `turbo_stream.turbo_visit(location, turbo_action = "advance", turbo_frame = nil, **attributes)`
+* `turbo_stream.turbo_history_push(url, **attributes)`
+* `turbo_stream.turbo_history_replace(url, **attributes)`
 * `turbo_stream.turbo_clear_cache()`
 
 

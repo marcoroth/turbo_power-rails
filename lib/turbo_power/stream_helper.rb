@@ -139,6 +139,10 @@ module TurboPower
       custom_action_all :reset_form, targets: targets, attributes: attributes
     end
 
+    def input_select(targets = nil, **attributes)
+      custom_action_all :input_select, targets: targets, attributes: attributes
+    end
+
     # Storage Actions
 
     def clear_storage(type = nil, **attributes)
@@ -183,6 +187,10 @@ module TurboPower
       custom_action :reload, attributes: attributes
     end
 
+    def redirect_to(url = nil, turbo_action = "advance", turbo_frame = nil, **attributes)
+      custom_action :redirect_to, attributes: attributes.reverse_merge(url: url, turbo_action: turbo_action, turbo_frame: turbo_frame).compact
+    end
+
     def scroll_into_view(targets = nil, align_to_top = nil, **attributes)
       custom_action_all :scroll_into_view, targets: targets, attributes: attributes.reverse_merge(align_to_top: align_to_top).compact
     end
@@ -201,6 +209,14 @@ module TurboPower
 
     def set_title(title = nil, **attributes)
       custom_action :set_title, attributes: attributes.reverse_merge(title: title)
+    end
+
+    def set_beforeunload(**attributes)
+      custom_action :set_beforeunload, attributes: attributes
+    end
+
+    def clear_beforeunload(**attributes)
+      custom_action :clear_beforeunload, attributes: attributes
     end
 
     # Browser History Actions
@@ -243,8 +259,16 @@ module TurboPower
 
     # Turbo Actions
 
-    def redirect_to(url = nil, turbo_action = "advance", turbo_frame = nil, **attributes)
-      custom_action :redirect_to, attributes: attributes.reverse_merge(url: url, turbo_action: turbo_action, turbo_frame: turbo_frame).compact
+    def turbo_visit(location = nil, turbo_action = "advance", turbo_frame = nil, **attributes)
+      custom_action :turbo_visit, attributes: attributes.reverse_merge(location: location, turbo_action: turbo_action, turbo_frame: turbo_frame).compact
+    end
+
+    def turbo_history_push(url = nil, **attributes)
+      custom_action :turbo_history_push, attributes: attributes.reverse_merge(url: url)
+    end
+
+    def turbo_history_replace(url = nil, **attributes)
+      custom_action :turbo_history_replace, attributes: attributes.reverse_merge(url: url)
     end
 
     def turbo_clear_cache(**attributes)
