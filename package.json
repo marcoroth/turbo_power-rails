@@ -13,7 +13,7 @@
     "@vitest/browser-playwright": "^5.1.2",
     "playwright": "^1.66.0",
     "rimraf": "^6.1.0",
-    "rolldown": "1.5.0",
+    "rolldown": "1.6.0",
     "turbo_power": "0.9.0",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"

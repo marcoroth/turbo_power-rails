@@ -11,8 +11,6 @@ env:
   RAILS_ENV: test
 
 jobs:
-  # The tests run in their own job, since the migrations change `schema.rb`
-  # and `rake release` refuses to run with uncommitted changes.
   test:
     name: Test
     runs-on: ubuntu-latest
@@ -42,7 +40,7 @@ jobs:
 
     permissions:
       contents: read
-      id-token: write # Required for RubyGems trusted publishing
+      id-token: write
 
     steps:
       - uses: actions/checkout@v7
@@ -64,5 +62,4 @@ jobs:
         env:
           TAG: ${{ github.event.release.tag_name }}
 
-      # Runs `rake release`, which skips tagging because the release already created the tag
       - uses: rubygems/release-gem@v1
