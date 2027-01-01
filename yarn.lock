@@ -20,10 +20,10 @@
   resolved "https://registry.yarnpkg.com/@hotwired/turbo/-/turbo-8.0.23.tgz#a6eebc9ab4a5faadae265a4cbec8cfcb5731e77c"
   integrity sha512-GZ7cijxEZ6Ig71u7rD6LHaRv/wcE/hNsc+nEfiWOkLNqUgLOwo5MNGWOy5ZV9ZUDSiQx1no7YxjTNnT4O6//cQ==
 
-"@isaacs/nonrecursive-glob-match@^1.1.14":
-  version "1.1.14"
-  resolved "https://registry.yarnpkg.com/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.14.tgz#9e00a89a7b2e5a6c961d438708c6bee4e174cee9"
-  integrity sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==
+"@isaacs/nonrecursive-glob-match@^1.1.15":
+  version "1.1.15"
+  resolved "https://registry.yarnpkg.com/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.15.tgz#3e7b69a0a80810c81f70c3323bbce4388eed9b1a"
+  integrity sha512-k5L4bTNYePBv0vodIwXOLYyhJRHKI+V0imNgqVNZSAPf7m7Lsrt+4LwmiPAUAkFeNl/d5/V9c59S/IPSreedNg==
 
 "@jridgewell/resolve-uri@^3.1.0":
   version "3.1.3"
@@ -299,12 +299,12 @@ fsevents@~2.3.3:
   resolved "https://registry.yarnpkg.com/fsevents/-/fsevents-2.3.3.tgz#cac6407785d03675a2a5e1a5305c697b347d90d6"
   integrity sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==
 
-glob@^15.0.9:
-  version "15.0.19"
-  resolved "https://registry.yarnpkg.com/glob/-/glob-15.0.19.tgz#843ee653240f21f2c4fb10143e9a9fd53ec9a255"
-  integrity sha512-klfcn3NaIa3/5dgz/1N6tNPZM9MmJEM0i/zTgX1LELogMMDRN8vbWdeuJ8Z6kg2wrQHZ93nTOwvkTqciLPfuPw==
+glob@^15.0.19:
+  version "15.0.21"
+  resolved "https://registry.yarnpkg.com/glob/-/glob-15.0.21.tgz#f4f215796f35ab4fdecf17f2c88806da4f9f976a"
+  integrity sha512-UMX6Kc86y1UWPutrMn4XqfqDsCQMwvZN58FhO9SKYQ4F4Ygj/u6E66XkbGSc2Fgkk8ePiGGqcxHSUhA8GBJceQ==
   dependencies:
-    minimatch "^11.0.30"
+    minimatch "^11.0.33"
     path-scurry "^4.1.8"
 
 lightningcss-android-arm64@1.33.0:
@@ -388,12 +388,12 @@ magic-string@^1.4.5:
   dependencies:
     "@jridgewell/sourcemap-codec" "^1.6.0"
 
-minimatch@^11.0.30:
-  version "11.0.30"
-  resolved "https://registry.yarnpkg.com/minimatch/-/minimatch-11.0.30.tgz#fc3c690b9071ef321f575a4abf7f2b5e0b3e27e6"
-  integrity sha512-7jF/p7FDA/FuNluiP75H1ZBHTpJLQNAVOv4GLorK2Dua+jONERuMawbEJ3Za5UHmK4RxIe4Nth/44zpMQDD+uw==
+minimatch@^11.0.33:
+  version "11.0.33"
+  resolved "https://registry.yarnpkg.com/minimatch/-/minimatch-11.0.33.tgz#91028d3b896cfebc27c00d646cefb2d50d8ddcf2"
+  integrity sha512-c3tJtUdqWVMukGJK5Zuw5Ch4dWm3iUYV6+dnHEiAoXedMbXpXBJiP21ZOiUOlYQmsgvORlVZih5gVlDqGQ0ddw==
   dependencies:
-    "@isaacs/nonrecursive-glob-match" "^1.1.14"
+    "@isaacs/nonrecursive-glob-match" "^1.1.15"
     brace-expansion "^5.1.6"
 
 mrmime@^2.0.0:
@@ -467,12 +467,12 @@ postcss@^8.5.35:
     picocolors "^1.1.1"
     source-map-js "^1.3.0"
 
-rimraf@^6.1.0:
-  version "6.1.6"
-  resolved "https://registry.yarnpkg.com/rimraf/-/rimraf-6.1.6.tgz#92ea73b3caa3f26d67877b5bfcc4c9bffc5ece29"
-  integrity sha512-pM3zwgzD1R0teSBwc/fPtyCmfdrU/xz6eS/3zK0obbTmDV1Pg50ep2qnSiXO4On71AMBgsSSrnET5U12OtYdlw==
+rimraf@^6.1.7:
+  version "6.1.7"
+  resolved "https://registry.yarnpkg.com/rimraf/-/rimraf-6.1.7.tgz#b22ddc693ad67a0f2ff7f86d1bc094719fb0270e"
+  integrity sha512-8teZyUZp1sTo/leSqn0t5ok9SxRS7Lxrdsu5J0fwu5jw4kOyzYV1LOAkO+CqmEuwvVxJPBwYsq2FCM3SiehO3w==
   dependencies:
-    glob "^15.0.9"
+    glob "^15.0.19"
     package-json-from-dist "^1.0.1"
 
 rolldown@1.6.0, rolldown@~1.6.0:
